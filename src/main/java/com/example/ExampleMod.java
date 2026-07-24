@@ -28,3 +28,29 @@ public class ExampleMod implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 }
+package com.example;
+
+import net.fabricmc.api.ModInitializer;
+import net.minecraft.item.Item;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class ExampleMod implements ModInitializer {
+    public static final String MOD_ID = "example";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    // Đăng ký cây giáo siêu cấp vào game
+    public static final Item CUSTOM_SPEAR = Registry.register(
+        Registries.ITEM, 
+        Identifier.of(MOD_ID, "custom_spear"), 
+        new CustomSpearItem(new Item.Settings().maxDamage(2500))
+    );
+
+    @Override
+    public void onInitialize() {
+        LOGGER.info("Giao Riptide Mod initialized!");
+    }
+}
