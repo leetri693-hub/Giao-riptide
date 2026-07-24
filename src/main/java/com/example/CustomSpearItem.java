@@ -1,4 +1,5 @@
-package com.example;
+package net.fabricmc.example;
+
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
